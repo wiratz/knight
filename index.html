@@ -22,6 +22,7 @@ button:disabled{cursor:default}button.go{background:var(--pri);border-color:var(
 <style>
 #home{display:grid;min-height:100vh;min-height:100dvh}
 .scene{position:relative;background:#1B4332;color:#fff;overflow:hidden;min-height:440px}
+#lang{margin-top:12px;min-height:44px;padding:4px 16px;background:#F6F5F0;border-color:#F6F5F0;color:#1B4332}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
 .scene div{position:relative;padding:24px max(20px,3vw)}
 .scene h1{color:#fff;font-size:clamp(32px,4.6vw,50px)}.scene p{font-size:18px;font-weight:500;max-width:30em}
@@ -36,7 +37,7 @@ button:disabled{cursor:default}button.go{background:var(--pri);border-color:var(
 </style>
 <main id="home">
  <section class="scene"><svg id="land" viewBox="0 0 800 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-  <img class="mark" src="logo.svg" alt="สัญลักษณ์ R"><div class="t"><h1>สนามฝึกไวท์ไนท์</h1><p id="week">ฝึกจบหนึ่งรอบ อัศวินเดินหน้าหนึ่งช่อง</p></div></section>
+  <img class="mark" src="logo.svg" alt="สัญลักษณ์ R"><div class="t"><h1 id="h1">สนามฝึกไวท์ไนท์</h1><p id="week">ฝึกจบหนึ่งรอบ อัศวินเดินหน้าหนึ่งช่อง</p><button id="lang"></button></div></section>
  <section class="subs"><div id="subs" style="display:contents"></div>
   <div class="row foot"><button id="toHw" class="go"></button><button id="toFoc">ฝึกเป้าหมายจากครู</button><button id="toMiss"></button><button id="toRep">สรุปให้คุณพ่อ</button></div></section>
 </main>
@@ -73,5 +74,6 @@ label{display:block;font-weight:600;margin:12px 0 4px}input,textarea{color:inher
 .sec{margin-top:30px}
 </style>
 <main id="page" hidden><header class="bar"><img src="logo-small.svg" alt="" width="46" height="46" style="background:#F6F5F0;border-radius:10px;padding:3px"><button id="back">กลับ</button><h2 id="ttl"></h2><span id="tag" class="mut"></span></header><div id="v"></div></main>
-<script src="chess.js"></script><script src="puzzles.js"></script><script src="content.js"></script><script src="app.js"></script>
+<script>{let l='en';try{l=localStorage.getItem('white-knight-lang')||'en'}catch{}document.documentElement.lang=l;
+for(const f of ['chess.js','puzzles.js','content.js',...(l==='en'?['content.en.js','app.en.js']:['app.js'])]){const e=document.createElement('script');e.src=f+'?v=3';e.async=false;document.body.append(e)}}</script>
 </body></html>
