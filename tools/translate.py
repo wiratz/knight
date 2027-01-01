@@ -216,6 +216,15 @@ th-TH|en-GB
 ถ้ามีหลายวิชา คั่นด้วยเครื่องหมายจุลภาค หลังปิดเทอมให้เลือก Week ใหม่|Use commas between subjects. Choose the week again after a holiday.
 แก้การบ้าน|Edit homework
 เตรียมสอบชิงทุน|Scholarship practice
+ส่งผลให้คุณพ่อ|Share results with Dad
+เครื่องนี้ยังไม่ได้เชื่อม คะแนนอยู่ในเครื่องนี้เท่านั้น|This device is not linked. Scores stay on this device only.
+รหัสใช้ไม่ได้แล้ว ขอรหัสใหม่จากคุณพ่อ|This code no longer works. Ask Dad for a new one.
+รอส่ง ${x.waiting} รอบ จะส่งเองเมื่อมีอินเทอร์เน็ต|Waiting to send: ${x.waiting}. It will send by itself when you are online.
+เชื่อมแล้ว ผลฝึก ข้อที่พลาด และงานเขียนในข้อสอบส่งให้คุณพ่อครบแล้ว|Linked. Your results, missed questions and exam writing have all been sent to Dad.
+หยุดส่งจากเครื่องนี้|Stop sending from this device
+รหัสเชื่อมไม่ถูกต้อง|That link code is not right.
+>รหัสเชื่อม<|>Link code<
+>เชื่อม<|>Link<
 รุกจนใน 2 แบบยาก|Mate in 2: hard
 ตาแรกไม่ใช่ตาที่เห็นง่าย|The first move is not the obvious one
 รุกจนใน 3|Mate in 3
