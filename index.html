@@ -39,7 +39,7 @@ button:disabled{cursor:default}button.go{background:var(--pri);border-color:var(
  <section class="scene"><svg id="land" viewBox="0 0 800 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <img class="mark" src="logo.svg" alt="สัญลักษณ์ R"><div class="t"><h1 id="h1">สนามฝึกไวท์ไนท์</h1><p id="week">ฝึกจบหนึ่งรอบ อัศวินเดินหน้าหนึ่งช่อง</p><button id="lang"></button></div></section>
  <section class="subs"><div id="subs" style="display:contents"></div>
-  <div class="row foot"><button id="toHw" class="go"></button><button id="toFoc">ฝึกเป้าหมายจากครู</button><button id="toMiss"></button><button id="toRep">สรุปให้คุณพ่อ</button></div></section>
+  <div class="row foot"><button id="toHw" class="go"></button><button id="toFoc">ฝึกเป้าหมายจากครู</button><button id="toEx" style="flex-basis:100%"></button><button id="toMiss"></button><button id="toRep">สรุปให้คุณพ่อ</button></div></section>
 </main>
 <style>
 #page{max-width:1120px;margin:auto;padding:0 max(18px,3vw) 40px}
@@ -70,10 +70,12 @@ label{display:block;font-weight:600;margin:12px 0 4px}input,textarea{color:inher
 .two{display:grid;gap:28px}@media(min-width:820px){.two{grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);align-items:start}}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px}select{font:inherit;font-size:18px;color:inherit;width:100%;min-height:50px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
 .tt{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin:12px 0}.tt input{font-size:16px;padding:9px 10px}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}.nav button{min-width:44px;min-height:44px;padding:0;border-radius:10px}.nav .has{background:var(--soft)}.nav .cur{background:var(--pri);border-color:var(--pri);color:#fff}.nav .fl{box-shadow:inset 0 -6px var(--gold)}
+.opts .pick{background:var(--gold);border-color:var(--gold);color:#1E201E}.rv{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 16px;margin-top:8px}.rv.bad{border-color:var(--gold)}.rv summary{cursor:pointer;font-weight:700;min-height:32px}.rv p{margin:6px 0}
 .score{font-weight:700;font-size:clamp(60px,12vw,104px);line-height:1.1;color:var(--pt)}.clock{font-weight:700;font-size:60px;line-height:1.1;font-variant-numeric:tabular-nums}
 .sec{margin-top:30px}
 </style>
 <main id="page" hidden><header class="bar"><img src="logo-small.svg" alt="" width="46" height="46" style="background:#F6F5F0;border-radius:10px;padding:3px"><button id="back">กลับ</button><h2 id="ttl"></h2><span id="tag" class="mut"></span></header><div id="v"></div></main>
 <script>{let l='en';try{l=localStorage.getItem('white-knight-lang')||'en'}catch{}document.documentElement.lang=l;
-for(const f of ['chess.js','puzzles.js','content.js',...(l==='en'?['content.en.js','app.en.js']:['app.js'])]){const e=document.createElement('script');e.src=f+'?v=4';e.async=false;document.body.append(e)}}</script>
+for(const f of ['chess.js','puzzles.js','content.js','exam.js',...(l==='en'?['content.en.js','app.en.js']:['app.js'])]){const e=document.createElement('script');e.src=f+'?v=5';e.async=false;document.body.append(e)}}</script>
 </body></html>

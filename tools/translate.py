@@ -215,6 +215,7 @@ th-TH|en-GB
 สัปดาห์นี้คือ|This week is
 ถ้ามีหลายวิชา คั่นด้วยเครื่องหมายจุลภาค หลังปิดเทอมให้เลือก Week ใหม่|Use commas between subjects. Choose the week again after a holiday.
 แก้การบ้าน|Edit homework
+เตรียมสอบชิงทุน|Scholarship practice
 รุกจนใน 2 แบบยาก|Mate in 2: hard
 ตาแรกไม่ใช่ตาที่เห็นง่าย|The first move is not the obvious one
 รุกจนใน 3|Mate in 3

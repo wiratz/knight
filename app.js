@@ -8,7 +8,7 @@ const later=n=>{const d=new Date();d.setDate(d.getDate()+n);return day(d)};
 const CAT={chess:'Chess',maths:'Maths',english:'English',school:'School review'};
 
 /* ---------- saved progress: this browser first, the owner's account when signed in ---------- */
-const KEY='white-knight-v1', blank=()=>({v:1,upd:0,rounds:[],top:{},lv:{},miss:{},cards:[],solved:{},drill:0,game:null,bot:{w:0,l:0,d:0},hw:[],tt:null,wkA:null,setup:''});
+const KEY='white-knight-v1', blank=()=>({v:1,upd:0,rounds:[],top:{},lv:{},miss:{},cards:[],solved:{},drill:0,game:null,bot:{w:0,l:0,d:0},hw:[],tt:null,wkA:null,setup:'',exam:null,exams:[],iv:{}});
 const EN=document.documentElement.lang==='en';let S=blank(), doc=null, saving=false, dirty=false, where='บันทึกไว้ในเครื่องนี้';
 try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.v)S={...blank(),...x}}catch{}
 function save(){S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}push()}
@@ -56,9 +56,9 @@ function home(){const w=wk(),n=Math.min(8,w.length),c=k=>w.filter(r=>r.cat===k).
 let leave=null,bk=null;
 function page(t,html,back,tag=''){if(leave){leave();leave=null}$('home').hidden=true;$('page').hidden=false;$('ttl').textContent=t;$('tag').textContent=tag;$('v').innerHTML=html;bk=back||(()=>go('home'));scrollTo(0,0)}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
-function route(){if(leave){leave();leave=null}({chess:chessMenu,maths:mathsMenu,english:engMenu,school:schMenu,report,missed,homework}[location.hash.slice(1)]||home)();scrollTo(0,0)}
+function route(){if(leave){leave();leave=null}({chess:chessMenu,maths:mathsMenu,english:engMenu,school:schMenu,report,missed,homework,exam,interview}[location.hash.slice(1)]||home)();scrollTo(0,0)}
 addEventListener('hashchange',route);$('back').onclick=()=>bk();
-$('subs').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};$('toMiss').onclick=()=>go('missed');$('toHw').onclick=()=>go('homework');$('toFoc').onclick=focus;$('toRep').onclick=()=>go('report');
+$('subs').onclick=e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)};$('toMiss').onclick=()=>go('missed');$('toHw').onclick=()=>go('homework');$('toFoc').onclick=focus;$('toEx').onclick=()=>go('exam');$('toEx').textContent='เตรียมสอบชิงทุน';$('toRep').onclick=()=>go('report');
 const acc=(c,t)=>{const x=S.top[c+'|'+t];return x?`ถูก ${Math.round(x.ok/x.n*100)}% จาก ${x.n} ข้อ`:'ยังไม่เคยฝึก'};
 const tile=(k,b,s,big)=>`<button data-k="${esc(k)}" class="${big?'big':''}"><b>${esc(b)}</b><span class="mut">${esc(s)}</span></button>`;
 function onTile(f){$('v').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>f(b.dataset.k))}
@@ -225,6 +225,7 @@ function homework(){let dr={};try{dr=JSON.parse(localStorage.getItem(KEY+'-hw'))
  $('v').onchange=e=>{const k=e.target.dataset?.tt;if(!k)return;S.tt=S.tt||{A:['','','','',''],B:['','','','','']};S.tt[k[0]][+k[1]]=e.target.value.trim();save()};leave=()=>{$('v').onclick=$('v').onchange=null}}
 
 /* ---------- report ---------- */
+const exam=window.makeExam({$,esc,page,go,tile,shuf,day,save,mark,round,state:()=>S,maths:k=>{const l=S.lv[k];S.lv[k]=3;const x=mq(k);if(l)S.lv[k]=l;else delete S.lv[k];return x},leave:f=>{leave=f}}),interview=window.makeInterview({$,esc,page,go,tile,shuf,save,round,end:endPage,state:()=>S,leave:f=>{leave=f}});
 function report(){const op=S.hw.filter(h=>!h.done),w=wk(),days=new Set(w.map(r=>r.d)).size,t=Object.entries(S.top).filter(([,x])=>x.n).map(([k,x])=>({c:k.split('|')[0],n:k.split('|')[1],p:Math.round(x.ok/x.n*100),x})),weak=t.filter(x=>x.x.n>=4&&x.p<75).sort((a,b)=>a.p-b.p).slice(0,3);
  const txt=()=>[`สรุปการฝึกของไนท์ ${day()}`,`สัปดาห์นี้: ${w.length} รอบ ใน ${days} วัน (${w.length>=6?'ผ่านด่าน':'เป้า 6 รอบ'})`,...Object.keys(CAT).map(c=>`${CAT[c]}: ${w.filter(r=>r.cat===c).length} รอบ`),weak.length?'ควรทบทวน: '+weak.map(x=>`${x.n} (${x.p}%)`).join(', '):'',`ข้อที่พลาดค้างอยู่: ${Object.keys(S.miss).length} ข้อ`,...(op.length?['การบ้านค้างส่ง:',...op.map(h=>`- ${h.s} ${h.t} · ${when(h)}`)]:['การบ้าน: ไม่มีงานค้าง'])].filter(Boolean).join('\n');
  page('สรุปให้คุณพ่อ',`<div class="quiz"><p class="score">${w.length} รอบ</p><h3>สัปดาห์นี้ฝึก ${days} วัน ${w.length>=6?'ผ่านด่านแล้ว':'เป้าหมาย 6 รอบ'}</h3>${weak.length?`<p style="margin-top:8px">ควรทบทวนก่อน: ${weak.map(x=>esc(x.n)).join(', ')}</p>`:''}${Object.keys(CAT).map(c=>{const l=t.filter(x=>x.c===c);return `<section class="sec"><h3>${CAT[c]}</h3>${l.length?l.map(x=>`<div class="mt"><span>${esc(x.n)}</span><div><i style="width:${x.p}%"></i></div><span>${x.p}%<br><small class="mut">${x.x.n} ข้อ</small></span></div>`).join(''):'<p class="mut">ยังไม่ได้ฝึก</p>'}</section>`}).join('')}<section class="sec"><h3>การบ้านค้างส่ง</h3>${op.length?op.map(h=>`<div class="li"><span><b>${esc(h.s)}</b> ${esc(h.t)}</span><span>${esc(when(h))}</span></div>`).join(''):'<p class="mut">ไม่มีงานค้าง</p>'}</section><div class="row sec"><button class="go" id="cp">คัดลอกสรุป</button></div><p class="mut" style="margin-top:14px">เปอร์เซ็นต์นับเฉพาะการตอบถูกตั้งแต่ครั้งแรก ${where}</p><section class="sec"><h3>สำรองหรือย้ายไปเครื่องอื่น</h3><p class="mut">คัดลอกรหัสจากเครื่องเดิม แล้ววางในเครื่องใหม่ คะแนนและการบ้านจะตามไปทั้งหมด</p><label for="bk">รหัสสำรอง</label><textarea id="bk" rows="3"></textarea><div class="row" style="margin-top:12px"><button id="bo">คัดลอกรหัสของเครื่องนี้</button><button id="bi">ใช้รหัสที่วาง</button></div><p id="bm" aria-live="polite"></p></section></div>`);
