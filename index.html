@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>สนามฝึกไวท์ไนท์</title>
+<meta name="claude:search" content="A practice app for a student with a green and cream chessboard landscape. The player solves chess tactics, plays a computer opponent, answers maths, English and school review questions, keeps a homework list with due dates, and moves a white knight one square for each finished round. Also a study app, quiz app, flashcards, chess trainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ไนท์"><meta name="theme-color" content="#1B4332"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="logo-small.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F5F0,#1E201E);--card:light-dark(#fff,#2B2E2B);--ink:light-dark(#1E201E,#F6F5F0);--soft:light-dark(#E9E6DB,#343833);--mut:light-dark(#5F635D,#B9BDB4);--pri:light-dark(#1B4332,#2F6B51);--pt:light-dark(#1B4332,#D9C9A3);--line:light-dark(#D9D5C6,#454A44);--gold:#B89B5E;--ok:light-dark(#1B4332,#2F6B51);--no:light-dark(#7A4A12,#E3B667)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",Thonburi,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:700;line-height:1.25;margin:0;color:var(--pt)}p{margin:0}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 18px;font-weight:600;touch-action:manipulation}
+button:disabled{cursor:default}button.go{background:var(--pri);border-color:var(--pri);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}.mut{color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#home{display:grid;min-height:100vh;min-height:100dvh}
+.scene{position:relative;background:#1B4332;color:#fff;overflow:hidden;min-height:440px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene div{position:relative;padding:24px max(20px,3vw)}
+.scene h1{color:#fff;font-size:clamp(32px,4.6vw,50px)}.scene p{font-size:18px;font-weight:500;max-width:30em}
+.subs{display:flex;flex-direction:column;padding:8px max(20px,3vw) 20px}
+.sub{background:none;display:grid;grid-template-columns:60px 1fr auto;gap:16px;align-items:center;flex:1;border:0;border-bottom:2px solid var(--line);border-radius:0;text-align:left;padding:16px 0;font-weight:400}
+.sub svg{width:60px;height:60px}.sub b{display:block;font-weight:700;font-size:23px;line-height:1.25;color:var(--pt)}
+.sub i{font-style:normal;background:var(--pri);color:#fff;border-radius:12px;padding:10px 18px;font-weight:600}
+.sub.rec i{background:var(--gold);color:#1E201E}
+.foot{padding-top:16px}.foot button{flex:1 1 calc(50% - 10px);padding:8px 10px}
+.mark{position:absolute;right:max(16px,2.4vw);top:16px;width:clamp(84px,11vw,124px);z-index:1}.scene .t{padding-right:clamp(116px,15vw,176px)}
+@media(min-width:900px){#home{grid-template-columns:1.15fr 1fr}}
+</style>
+<main id="home">
+ <section class="scene"><svg id="land" viewBox="0 0 800 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <img class="mark" src="logo.svg" alt="สัญลักษณ์ R"><div class="t"><h1>สนามฝึกไวท์ไนท์</h1><p id="week">ฝึกจบหนึ่งรอบ อัศวินเดินหน้าหนึ่งช่อง</p></div></section>
+ <section class="subs"><div id="subs" style="display:contents"></div>
+  <div class="row foot"><button id="toHw" class="go"></button><button id="toFoc">ฝึกเป้าหมายจากครู</button><button id="toMiss"></button><button id="toRep">สรุปให้คุณพ่อ</button></div></section>
+</main>
+<style>
+#page{max-width:1120px;margin:auto;padding:0 max(18px,3vw) 40px}
+.bar{display:flex;gap:14px;align-items:center;padding:14px 0;margin-bottom:14px;border-bottom:4px solid var(--pri)}.bar h2{flex:1;font-size:clamp(22px,3vw,30px)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin:16px 0 28px}
+.tiles button{text-align:left;padding:18px 20px;background:var(--card);border-color:var(--line);border-radius:20px;font-weight:400}.tiles b{display:block;font-size:19px}
+.tiles .big{background:var(--pri);border-color:var(--pri);color:#fff}.tiles .big span{color:#fff}
+.quiz{max-width:760px;margin:auto}.prog{display:flex;gap:6px;margin-bottom:20px}.prog i{flex:1;height:10px;border-radius:5px;background:var(--soft)}
+.prog .y{background:var(--ok)}.prog .n{background:var(--gold)}.prog .c{background:var(--pri)}
+.q{font-size:clamp(21px,2.6vw,27px);line-height:1.45;font-weight:600;margin:4px 0 18px;white-space:pre-line}
+.opts{display:grid;gap:10px}.opts button{text-align:left;min-height:58px;font-size:18px;font-weight:500}
+.opts .y{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}.opts .n{border-color:var(--no);color:var(--no);text-decoration:line-through}
+.say{margin-top:16px;padding:16px 18px;border-radius:12px;background:var(--soft)}.say b{display:block;font-size:19px}.say p{white-space:pre-line;margin-bottom:12px}
+.pass{background:var(--soft);padding:18px 20px;border-radius:12px;white-space:pre-line;font-size:18px;line-height:1.7;margin-bottom:20px}
+.num{display:flex;gap:10px;align-items:baseline;font-size:34px;font-weight:700;border-bottom:4px solid var(--pri);min-height:58px;max-width:360px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin-top:14px}.keys button{font-size:24px;min-height:58px;padding:0}.keys .go{font-size:19px;grid-column:span 3}
+.cb{display:grid;gap:22px}.bd{width:100%;max-width:min(100%,calc(100dvh - 130px));min-width:290px;aspect-ratio:1;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);border:6px solid #1B4332;border-radius:6px;touch-action:none;user-select:none;-webkit-user-select:none}
+.bd div{position:relative;background:#EFEBDD}.bd .d{background:#6F9C86}.bd .l{box-shadow:inset 0 0 0 99px #B89B5E99}.bd .s{box-shadow:inset 0 0 0 5px #B89B5E}
+.bd .t::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#1E201E99}.bd .t.p::after{inset:4%;background:none;border:5px solid #1E201E99}
+.bd .k{box-shadow:inset 0 0 0 6px #fff,inset 0 0 0 99px #B89B5E}
+.bd svg{position:absolute;inset:3%;width:94%;height:94%;pointer-events:none}.bd small{position:absolute;font-size:13px;line-height:1;font-weight:700;color:#1B4332;left:3px;top:3px}.bd small.f{left:auto;top:auto;right:3px;bottom:3px}
+.moves{max-height:190px;overflow:auto;background:var(--soft);border-radius:12px;padding:12px 16px}
+@media(min-width:820px){.cb{grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);align-items:start}}
+label{display:block;font-weight:600;margin:12px 0 4px}input,textarea{color:inherit;width:100%;font-size:18px;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.li{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.mt{display:grid;grid-template-columns:minmax(110px,220px) 1fr 86px;gap:12px;align-items:center;padding:7px 0}.mt div{height:20px;background:var(--soft);border-radius:4px;overflow:hidden}.mt div i{display:block;height:100%;background:var(--pri)}.mt span:last-child{text-align:right}
+.hw{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 18px;margin-top:10px}.hw.late{border-color:var(--gold)}.hw .when{font-weight:700}
+.two{display:grid;gap:28px}@media(min-width:820px){.two{grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);align-items:start}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px}select{font:inherit;font-size:18px;color:inherit;width:100%;min-height:50px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+.tt{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin:12px 0}.tt input{font-size:16px;padding:9px 10px}
+.score{font-weight:700;font-size:clamp(60px,12vw,104px);line-height:1.1;color:var(--pt)}.clock{font-weight:700;font-size:60px;line-height:1.1;font-variant-numeric:tabular-nums}
+.sec{margin-top:30px}
+</style>
+<main id="page" hidden><header class="bar"><img src="logo-small.svg" alt="" width="46" height="46" style="background:#F6F5F0;border-radius:10px;padding:3px"><button id="back">กลับ</button><h2 id="ttl"></h2><span id="tag" class="mut"></span></header><div id="v"></div></main>
+<script src="chess.js"></script><script src="puzzles.js"></script><script src="content.js"></script><script src="app.js"></script>
+</body></html>
