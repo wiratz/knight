@@ -142,7 +142,6 @@ English รอบผสม|English mix
 >ยังจำไม่ได้<|>Not yet<
 >จำได้<|>I knew it<
 รุกจนใน 1|Mate in 1
-หาตาเดียวที่จบเกม|Find the one move that ends the game
 รุกจนใน 2|Mate in 2
 บังคับให้จนในสองตา|Force checkmate in two moves
 หมากตัวเดียวโจมตีสองเป้า|One piece attacks two targets
@@ -216,6 +215,12 @@ th-TH|en-GB
 สัปดาห์นี้คือ|This week is
 ถ้ามีหลายวิชา คั่นด้วยเครื่องหมายจุลภาค หลังปิดเทอมให้เลือก Week ใหม่|Use commas between subjects. Choose the week again after a holiday.
 แก้การบ้าน|Edit homework
+รุกจนใน 2 แบบยาก|Mate in 2: hard
+ตาแรกไม่ใช่ตาที่เห็นง่าย|The first move is not the obvious one
+รุกจนใน 3|Mate in 3
+คิดล่วงหน้าสามตา|Plan three moves ahead
+วอร์มอัปก่อนเล่น|A quick warm-up
+'รุกจนในสามตา'|'Checkmate in three moves'
 สนามฝึกไวท์ไนท์|White Knight Practice
 'กลับ'|'Back'
 ฝึกเป้าหมายจากครู|Teacher targets
